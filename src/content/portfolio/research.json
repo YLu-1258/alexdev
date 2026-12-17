@@ -1,6 +1,23 @@
 {
     "publications": [
         {
+            "title": "Sampling a Language Model by Perturbing Its Weights",
+            "venue": "arXiv",
+            "status": "Preprint",
+            "date": "Dec. 2026",
+            "authors": "Akshat Gupta, Alexander Lu, Janice May Lin, Marquita Ellis, Leshem Choshen, Gopala Anumanchipalli, Chun-Liang Li",
+            "description": "Samples nearby language models by perturbing their weights and decoding greedily. Larger perturbations behave like higher sampling temperatures, and weight-space sampling reaches similar test-time scaling accuracy to token sampling on math and code tasks.",
+            "arxiv": "https://arxiv.org/abs/2612.27227v1",
+            "tags": ["Weight-Space Sampling", "Language Models", "Test-Time Scaling"],
+            "preview": {
+                "image": "weight-space.jpg",
+                "alt": "Colored points around a central model represent nearby models sampled by perturbing its weights.",
+                "video": "weight-space.mp4",
+                "poster": "weight-space-poster.jpg",
+                "caption": "The demo shows how perturbing model weights produces different next-token predictions even with greedy decoding, and compares the resulting distribution with token sampling."
+            }
+        },
+        {
             "title": "Automated Discovery Has No Universally Superior Harness",
             "venue": "LM4Sci @ COLM 2026",
             "status": "Accepted",
@@ -8,7 +25,12 @@
             "authors": "Akshat Gupta, Alexander Lu, Jermaine Lei, Gopala Anumanchipalli, Leshem Choshen",
             "description": "Decomposes automated-discovery systems into their core design choices and evaluates 30 budget-matched harnesses across 12 model-problem pairs with more than 3.1 million LLM rollouts. The results show that no fixed harness wins universally and motivate adaptive compute allocation guided by early performance.",
             "arxiv": "https://arxiv.org/abs/2607.18235",
-            "tags": ["Automated Discovery", "LLM Agents", "Evolutionary Search", "Test-Time Training", "Adaptive Compute", "Statistical Evaluation"]
+            "tags": ["Automated Discovery", "LLM Agents", "Evolutionary Search", "Test-Time Training", "Adaptive Compute", "Statistical Evaluation"],
+            "preview": {
+                "image": "harness.png",
+                "alt": "Chart comparing how well early discovery statistics predict final performance at different checkpoints.",
+                "caption": "Figure 5(b) from the paper shows how early discovery progress predicts final performance."
+            }
         },
         {
             "title": "Evolutionary Strategies lead to Catastrophic Forgetting in LLMs",
@@ -18,7 +40,12 @@
             "authors": "Immanuel Abdi, Akshat Gupta, Micah Mok, Alexander Lu, Nicholas Lee, Gopala Anumanchipalli",
             "description": "Demonstrates that gradient-free methods like Evolutionary Strategies induce catastrophic forgetting when fine-tuning LLMs compared to GRPO, driven by denser weight updates and higher ℓ₂ gradient norms.",
             "arxiv": "https://arxiv.org/abs/2601.20861",
-            "tags": ["Reinforcement Learning", "LLM Fine-Tuning", "Catastrophic Forgetting", "GRPO", "NLP", "vERL"]
+            "tags": ["Reinforcement Learning", "LLM Fine-Tuning", "Catastrophic Forgetting", "GRPO", "NLP", "vERL"],
+            "preview": {
+                "image": "forgetting.png",
+                "alt": "HellaSwag accuracy declines during ES fine-tuning and stays relatively stable during GRPO fine-tuning.",
+                "caption": "Figure 2 from the paper tracks accuracy on a prior task during fine-tuning."
+            }
         }
     ]
 }
