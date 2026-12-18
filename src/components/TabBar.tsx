@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Tab } from "./types";
-import { FiFileText, FiInfo, FiAward, FiLayers, FiBriefcase, FiTool, FiX, FiBook, FiCheckSquare } from "react-icons/fi";
+import { FiFileText, FiInfo, FiAward, FiLayers, FiBriefcase, FiTool, FiX, FiBook, FiCheckSquare, FiLink } from "react-icons/fi";
 import "./css/TabBar.css";
 
 interface TabBarProps {
@@ -28,6 +28,8 @@ const iconFor = (type: Tab["type"]) => {
       return <FiBook className="tab-icon" />;
     case "courses":
       return <FiCheckSquare className="tab-icon" />;
+    case "url-shortener":
+      return <FiLink className="tab-icon" />;
     default:
       return null;
   }
@@ -35,6 +37,11 @@ const iconFor = (type: Tab["type"]) => {
 
 const TabBar: React.FC<TabBarProps> = ({ tabs, onCloseTab, activeTabId, onActivateTab }) => {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const activeToolRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    activeToolRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [activeTabId]);
 
   // Optional: wheel scroll horizontally when hovering the bar (nice on mouse wheels)
   useEffect(() => {
@@ -59,6 +66,7 @@ const TabBar: React.FC<TabBarProps> = ({ tabs, onCloseTab, activeTabId, onActiva
         {tabs.map((tab) => (
           <div
             key={tab.id}
+            ref={tab.id === activeTabId && tab.type === "url-shortener" ? activeToolRef : undefined}
             className={`tab ${tab.id === activeTabId ? "active" : ""}`}
             onClick={() => onActivateTab(tab.id)}
             title={tab.title}

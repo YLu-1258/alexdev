@@ -9,11 +9,12 @@ import Courses from "../content/portfolio/courses.tsx";
 import Experiences from "../content/portfolio/experiences.tsx";
 import Research from "../content/portfolio/research.tsx";
 
-import { FiInfo, FiAward, FiBriefcase, FiLayers, FiTool, FiBook, FiCheckSquare } from "react-icons/fi";
+import { FiInfo, FiAward, FiBriefcase, FiLayers, FiTool, FiBook, FiCheckSquare, FiLink } from "react-icons/fi";
 import type { IconType } from "react-icons";
 
 interface BottomBarProps {
   handleCreateTab: (page: Page) => void;
+  onOpenUrlShortener?: () => void;
 }
 
 type PageType = Page["type"];
@@ -27,9 +28,10 @@ const iconFor: Record<PageType, IconType> = {
   research: FiBook,
   courses: FiCheckSquare,
   blog: FiLayers,
+  "url-shortener": FiLink,
 };
 
-const BottomBar: React.FC<BottomBarProps> = ({ handleCreateTab }) => {
+const BottomBar: React.FC<BottomBarProps> = ({ handleCreateTab, onOpenUrlShortener }) => {
   const pages: { title: string; type: PageType; element: React.ReactNode }[] = [
     { title: "About", type: "about", element: <About /> },
     { title: "Experience", type: "experience", element: <Experiences /> },
@@ -61,6 +63,12 @@ const BottomBar: React.FC<BottomBarProps> = ({ handleCreateTab }) => {
   return (
     <div className="bottom-bar">
       <div className="buttons-container">
+        {onOpenUrlShortener && (
+          <button type="button" className="button" aria-label="URL Shortener" onClick={onOpenUrlShortener}>
+            <FiLink className="bottom-icon" aria-hidden="true" />
+            <span className="label">URL Shortener</span>
+          </button>
+        )}
         {pages.map((p, i) => (
           <ResponsiveButton
             key={i}

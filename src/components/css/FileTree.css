@@ -147,3 +147,23 @@
 .external {
   color: var(--text-muted) !important;
 }
+
+button.tree-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+button.tree-item:hover {
+  background: var(--hover-surface);
+}
+
+.tree-item:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.tree-disclosure {
+  margin-left: auto;
+}

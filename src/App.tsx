@@ -14,6 +14,7 @@ import Courses from './content/portfolio/courses';
 import Experiences from './content/portfolio/experiences';
 
 import Research from './content/portfolio/research';
+import UrlShortener from './content/tools/url-shortener';
 import BlogPostView from "./blog/render/BlogPostView";
 import { getPost } from "./blog/render/loadPosts";
 
@@ -88,7 +89,10 @@ const App: React.FC = () => {
     window.localStorage.setItem(EFFECT_KEY, effect);
   }, [effect]);
 
-  const startResizing = React.useCallback(() => setIsResizing(true), []);
+  const startResizing = React.useCallback((event: React.MouseEvent) => {
+    event.preventDefault();
+    setIsResizing(true);
+  }, []);
   const stopResizing = React.useCallback(() => setIsResizing(false), []);
 
   const resize = React.useCallback(
@@ -230,6 +234,13 @@ const App: React.FC = () => {
     setActiveTabId(id);
   };
 
+  const openUrlShortener = () => handleCreateTab({
+    title: 'URL Shortener',
+    type: 'url-shortener',
+    path: '~/portfolio/tools/url-shortener.tsx',
+    content: <UrlShortener />,
+  });
+
   const handleCreateBlog = (slug: string) => {
     const post = getPost(slug);
     if (!post) {
@@ -276,10 +287,9 @@ const App: React.FC = () => {
             ref={sidebarRef}
             className="app-sidebar"
             style={{ width: sidebarWidth }}
-            onMouseDown={(e) => e.preventDefault()}
           >
             <div className="app-sidebar-content">
-              <FileTree handleCreateBlog={handleCreateBlog} onBrowsePath={setBrowsedPath} />
+              <FileTree handleCreateBlog={handleCreateBlog} onBrowsePath={setBrowsedPath} onOpenUrlShortener={openUrlShortener} />
             </div>
             <div className="app-sidebar-resizer" onMouseDown={startResizing} />
           </div>
@@ -294,7 +304,7 @@ const App: React.FC = () => {
 
       </div>
 
-      <BottomBar handleCreateTab={handleCreateTab} />
+      <BottomBar handleCreateTab={handleCreateTab} onOpenUrlShortener={isMobile ? openUrlShortener : undefined} />
 
       <CommandPalette
         open={paletteOpen}

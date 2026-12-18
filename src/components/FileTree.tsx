@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { FiFolderMinus, FiFolderPlus, FiFileText, FiExternalLink } from "react-icons/fi";
+import { FiChevronDown, FiChevronRight, FiFolderMinus, FiFolderPlus, FiFileText, FiExternalLink, FiLink, FiTool } from "react-icons/fi";
 import "./css/FileTree.css";
 
 interface FileTreeProps {
   handleCreateBlog: (slug: string) => void;
   onBrowsePath: (path: string) => void;
+  onOpenUrlShortener: () => void;
 }
 
 const pathSegment = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
@@ -14,6 +15,7 @@ type TreeNode =
       type: "folder";
       name: string;
       children: TreeNode[];
+      tools?: boolean;
     }
   | {
       type: "blog";
@@ -24,6 +26,10 @@ type TreeNode =
       type: "external";
       name: string;
       href: string;
+    }
+  | {
+      type: "url-shortener";
+      name: string;
     };
 
 
@@ -151,37 +157,51 @@ const tree: TreeNode[] = [
   },
   {
     type: "folder",
+    name: "Tools",
+    tools: true,
+    children: [{ type: "url-shortener", name: "URL Shortener" }],
+  },
+  {
+    type: "folder",
     name: "Blog Posts",
     children: buildBlogTree(), // returns type: "blog"
   },
 ];
 
-const Folder: React.FC<{
+const Folder: React.FC<Pick<FileTreeProps, "onBrowsePath" | "onOpenUrlShortener"> & {
   node: Extract<TreeNode, { type: "folder" }>;
   onOpen: (slug: string) => void;
   path: string;
-  onBrowsePath: (path: string) => void;
-}> = ({ node, onOpen, path, onBrowsePath }) => {
+}> = ({ node, onOpen, path, onBrowsePath, onOpenUrlShortener }) => {
   const [open, setOpen] = useState(true);
 
   return (
     <div className="tree-node">
-      <div className="tree-item folder" onClick={() => {
+      <button type="button" className="tree-item folder" aria-expanded={open} onClick={() => {
         onBrowsePath(path);
-        setOpen(!open);
+        setOpen(value => !value);
       }}>
-        {open ? <FiFolderMinus /> : <FiFolderPlus />}
+        {node.tools ? <FiTool aria-hidden="true" /> : open ? <FiFolderMinus /> : <FiFolderPlus />}
         <span>{node.name}</span>
-      </div>
+        {node.tools && (open ? <FiChevronDown className="tree-disclosure" aria-hidden="true" /> : <FiChevronRight className="tree-disclosure" aria-hidden="true" />)}
+      </button>
 
       {open && (
         <div className="tree-children">
           {node.children.map((child, i) => {
             if (child.type === "folder") {
-                return <Folder key={i} node={child} onOpen={onOpen} path={`${path}/${pathSegment(child.name)}`} onBrowsePath={onBrowsePath} />;
+                return <Folder key={i} node={child} onOpen={onOpen} path={`${path}/${pathSegment(child.name)}`} onBrowsePath={onBrowsePath} onOpenUrlShortener={onOpenUrlShortener} />;
             }
             if (child.type === "blog") {
                 return <BlogFile key={i} node={child} onOpen={onOpen} onBrowsePath={onBrowsePath} />;
+            }
+            if (child.type === "url-shortener") {
+                return (
+                  <button key={i} type="button" className="tree-item file" onClick={onOpenUrlShortener}>
+                    <FiLink aria-hidden="true" />
+                    <span>{child.name}</span>
+                  </button>
+                );
             }
             return <ExternalFile key={i} node={child} path={`${path}/${pathSegment(child.name)}`} onBrowsePath={onBrowsePath} />;
           })}
@@ -191,12 +211,12 @@ const Folder: React.FC<{
   );
 };
 
-const FileTree: React.FC<FileTreeProps> = ({ handleCreateBlog, onBrowsePath }) => {
+const FileTree: React.FC<FileTreeProps> = ({ handleCreateBlog, onBrowsePath, onOpenUrlShortener }) => {
   return (
     <div className="file-tree">
       {tree.map((node, i) =>
         node.type === "folder" ? (
-          <Folder key={i} node={node} onOpen={handleCreateBlog} path={`~/portfolio/${pathSegment(node.name)}`} onBrowsePath={onBrowsePath} />
+          <Folder key={i} node={node} onOpen={handleCreateBlog} path={`~/portfolio/${pathSegment(node.name)}`} onBrowsePath={onBrowsePath} onOpenUrlShortener={onOpenUrlShortener} />
         ) : null
       )}
     </div>

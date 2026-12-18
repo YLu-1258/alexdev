@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/s/:code([A-Za-z0-9_]{5,30})",
+      "destination": "https://is.gd/:code",
+      "permanent": false
+    }
+  ]
+}
