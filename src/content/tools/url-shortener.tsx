@@ -109,7 +109,6 @@ export default function UrlShortener() {
                         <FiArrowRight aria-hidden="true" />
                     </button>
                 </div>
-                <p id="shortener-provider" className="shortener-note">Links use alexlu.us and redirect through is.gd, which receives the destination URL.</p>
                 {error && <p id="shortener-error" className="shortener-error" role="alert">{error}</p>}
             </form>
 
