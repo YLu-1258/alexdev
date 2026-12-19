@@ -162,3 +162,17 @@
         padding: 14px;
     }
 }
+
+.semester-gap-toggle {
+    background: transparent;
+    border: 1px dashed currentColor;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.semester-gap-toggle:hover {
+    opacity: 0.8;
+}

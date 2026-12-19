@@ -24,7 +24,25 @@
                 { "title": "CS 61C",  "name": "Great Ideas in Computer Architecture (Machine Structures)", "grade": "A+", "skills": ["Computer Architecture", "x86/ARM asm", "C/C++", "CPU Design"] },
                 { "title": "CS 170", "name": "Efficient Algorithms and Intractable Problems", "grade": "A", "skills": ["Algorithms & Data Structures", "Quantum Algorithms", "Computability"] },
                 { "title": "EECS 126", "name": "Probability and Random Processes", "grade": "A+", "skills": ["Statistical Modeling", "Time Series Analysis", "Stochastic Processes", "Probability"] },
-                { "title": "MATH 110", "name": "Introduction to Abstract Algebra", "grade": "A+", "skills": ["Statistical Modeling", "Linear Algebra", "Optimization Methods"] }
+                { "title": "MATH 110", "name": "Introduction to Abstract Linear Algebra", "grade": "A+", "skills": ["Statistical Modeling", "Linear Algebra", "Optimization Methods"] }
+            ]
+        },
+        {
+            "semester": "Spring 2026",
+            "isGap": true,
+            "badge": "On Leave",
+            "courses": [
+                { "title": "GAP 101", "name": "Took a semester off to intern at Apple & Amazon", "grade": "INT", "skills": ["Apple", "Amazon", "Touching Grass"] }
+            ]
+        },
+        {
+            "semester": "Fall 2026",
+            "courses": [
+                { "title": "CS C182", "name": "Designing, Visualizing and Understanding Deep Neural Networks", "grade": "GRD", "skills": ["Deep Learning", "PyTorch", "CNNs & Transformers", "Model Visualization", "Backpropagation"] },
+                { "title": "CS 164", "name": "Programming Languages and Compilers", "grade": "GRD", "skills": ["Compiler Design", "Parsing & ASTs", "Lexical Analysis", "Code Generation", "Type Systems"] },
+                { "title": "EE 120", "name": "Signals and Systems", "grade": "GRD", "skills": ["Fourier & Laplace Transforms", "Z-Transforms", "LTI Systems", "Filter Design", "Sampling Theory"] },
+                { "title": "MATH 113", "name": "Introduction to Abstract Algebra", "grade": "GRD", "skills": ["Group Theory", "Ring & Field Theory", "Homomorphisms", "Modular Arithmetic", "Mathematical Proofs"] },
+                { "title": "ENGIN 125", "name": "Ethics, Engineering, and Society", "grade": "GRD", "skills": ["Engineering Ethics", "Technology Policy", "AI Governance", "Socio-Technical Analysis", "Ethical Reasoning"] }
             ]
         }
     ]

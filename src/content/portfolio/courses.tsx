@@ -10,6 +10,8 @@ interface Course {
 
 interface Semester {
     semester: string;
+    isGap?: boolean;
+    badge?: string;
     courses: Course[];
 }
 
@@ -20,6 +22,7 @@ interface CoursesData {
 const Courses: React.FC = () => {
     const [data, setData] = useState<CoursesData>({ courses: [] });
     const [isVisible, setIsVisible] = useState(false);
+    const [revealedGap, setRevealedGap] = useState(false);
 
     useEffect(() => {
         import('./courses.json')
@@ -40,33 +43,48 @@ const Courses: React.FC = () => {
 
             <div className="courses-semesters">
                 {data.courses.map((semester) => (
-                    <section key={semester.semester} className="semester-card">
+                    <section
+                        key={semester.semester}
+                        className={`semester-card ${semester.isGap ? 'semester-card-gap' : ''}`}
+                    >
                         <div className="semester-header">
                             <h2>{semester.semester}</h2>
-                            <span className="semester-count">{semester.courses.length} courses</span>
+                            {semester.isGap ? (
+                                <button
+                                    type="button"
+                                    className="semester-count semester-gap-toggle"
+                                    onClick={() => setRevealedGap((prev) => !prev)}
+                                >
+                                    {revealedGap ? 'Hide note' : (semester.badge || '0 courses?')}
+                                </button>
+                            ) : (
+                                <span className="semester-count">{semester.courses.length} courses</span>
+                            )}
                         </div>
 
-                        <div className="semester-courses">
-                            {semester.courses.map((course) => (
-                                <article key={course.title} className="course-card">
-                                    <div className="course-topline">
-                                        <div>
-                                            <h3 className="course-title">{course.title}</h3>
-                                            <p className="course-name">{course.name}</p>
+                        {(!semester.isGap || revealedGap) && (
+                            <div className="semester-courses">
+                                {semester.courses.map((course) => (
+                                    <article key={course.title} className="course-card">
+                                        <div className="course-topline">
+                                            <div>
+                                                <h3 className="course-title">{course.title}</h3>
+                                                <p className="course-name">{course.name}</p>
+                                            </div>
+                                            <span className="course-grade">{course.grade}</span>
                                         </div>
-                                        <span className="course-grade">{course.grade}</span>
-                                    </div>
 
-                                    {course.skills && course.skills.length > 0 && (
-                                        <div className="course-skills">
-                                            {course.skills.map((skill) => (
-                                                <span key={skill} className="course-skill-tag">{skill}</span>
-                                            ))}
-                                        </div>
-                                    )}
-                                </article>
-                            ))}
-                        </div>
+                                        {course.skills && course.skills.length > 0 && (
+                                            <div className="course-skills">
+                                                {course.skills.map((skill) => (
+                                                    <span key={skill} className="course-skill-tag">{skill}</span>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </article>
+                                ))}
+                            </div>
+                        )}
                     </section>
                 ))}
             </div>
