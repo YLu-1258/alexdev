@@ -132,28 +132,61 @@ const tree: TreeNode[] = [
         name: "Resume.pdf",
         href: "/downloads/Alex_Lu_Resume.pdf",
       },
+    ],
+  },
+  {
+    type: "folder",
+    name: "Class Notes",
+    children: [
       {
         type: "folder",
-        name: "Class Notes",
+        name: "Fall 2025",
         children: [
           {
             type: "external",
-            name: "CS170 - Fall 2025",
-            href: "/downloads/Class Notes/CS170.pdf",
+            name: "CS 170",
+            href: "/downloads/Class Notes/Fall 2025/CS170.pdf",
           },
           {
             type: "external",
-            name: "MATH110 - Fall 2025",
-            href: "/downloads/Class Notes/MATH110.pdf",
+            name: "MATH 110",
+            href: "/downloads/Class Notes/Fall 2025/MATH110.pdf",
           },
           {
             type: "external",
-            name: "EECS126 - Fall 2025",
-            href: "/downloads/Class Notes/Stochastic Processes.pdf",
+            name: "EECS 126",
+            href: "/downloads/Class Notes/Fall 2025/Stochastic Processes.pdf",
           }
         ]
+      },
+      {
+        type: "folder",
+        name: "Fall 2026",
+        children: [
+          {
+            type: "external",
+            name: "CS C182",
+            href: "/downloads/Class Notes/Fall 2026/CSC182.pdf",
+          },
+          {
+            type: "external",
+            name: "CS 164",
+            href: "/downloads/Class Notes/Fall 2026/CS164.pdf",
+          },
+          {
+            type: "external",
+            name: "EE 120",
+            href: "/downloads/Class Notes/Fall 2026/EE120.pdf",
+          },
+          {
+            type: "external",
+            name: "MATH 113",
+            href: "/downloads/Class Notes/Fall 2026/MATH113.pdf",
+          },
+          
+        ]
       }
-    ],
+    ]
   },
   {
     type: "folder",
